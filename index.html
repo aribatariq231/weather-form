@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-Form</title>
+</head>
+<body>
+    <h1>Weather Form</h1>
+    <form action="" id="weather-form">
+        <label for="city">City name:</label>
+        <input type="text" id="city">
+        <button type="submit">Check</button>
+    </form>
+    <br>
+    <div id="result"></div>
+
+    <script>
+        const formRef = document.querySelector("#weather-form");
+
+    formRef.addEventListener("submit", (e) => {
+        e.preventDefault(); 
+
+        const inputRef = document.querySelector("#city"); 
+        const cityName = inputRef.value; 
+
+        const resultRef = document.querySelector("#result");
+
+        if (cityName) {
+            resultRef.textContent = `Today ${cityName} weather is 33 degree!`;
+        } else {
+            resultRef.textContent = "Please enter a city name.";
+        }
+    });
+
+    </script>
+</body>
+</html>
